@@ -2,7 +2,7 @@ name: Daily KHNP nuclear maintenance tracker
 
 on:
   schedule:
-    - cron: '43 3 * * *' # 11:43 AM Singapore time (UTC+8)
+    - cron: '23 1 * * *' # 9:23 AM Singapore time (UTC+8)
   workflow_dispatch:
 
 permissions:
