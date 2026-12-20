@@ -152,7 +152,13 @@ def write_snapshot(folder, today, current):
     if prior:
         previous = pd.read_excel(prior, sheet_name='data', dtype={'unit_name': str})
         comparison = compare(current, previous)
-        print(f'Comparing with {prior.name}: {comparison.has_changed.sum()} changed rows.')
+
+        changed_count = int(comparison['has_changed'].sum())
+        print(f'Comparing with {prior.name}: {changed_count} changed rows.')
+
+        if changed_count == 0:
+            print('No maintenance changes detected. Skipping file creation.')
+            return None
     else:
         print('No earlier workbook: creating first baseline.')
     # Write in the same directory and replace atomically only after success.
